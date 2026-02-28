@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Axone Launcher</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>AXONE</h1>
+    <div id="status">Sprawdzanie...</div>
+
+    <div class="bar">
+        <div id="progress"></div>
+    </div>
+
+    <button onclick="play()">GRAJ</button>
+
+<script>
+const { ipcRenderer } = require("electron");
+
+ipcRenderer.on("progress", (e, p) => {
+    document.getElementById("progress").style.width = p + "%";
+});
+
+ipcRenderer.on("status", (e, msg) => {
+    document.getElementById("status").innerText = msg;
+});
+
+function play() {
+    ipcRenderer.send("play");
+}
+</script>
+</body>
+</html>
